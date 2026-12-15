@@ -1,0 +1,49 @@
+# blaisebrogan.com: static site, deployed from GitHub by cPanel (.cpanel.yml).
+# Every rule lives here in the repo: the deploy overwrites this file.
+
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Leave certificate checks (AutoSSL) alone.
+RewriteRule ^\.well-known/ - [L]
+
+# Always https://blaisebrogan.com (no www). Needs the SSL certificate active first.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://blaisebrogan.com%{REQUEST_URI} [R=301,L]
+
+# Any address that isn't a real file goes to the home page, not a 404.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !^/$
+RewriteRule ^ / [R=302,L]
+
+# No PHP on this site at all: refuse every PHP file (blocks the usual malware upload).
+<FilesMatch "\.(php\d?|phtml|phar)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Keep the joke page out of search engines. Link previews still work.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript image/svg+xml
+</IfModule>
+
+# Cache: the page for 10 minutes, images for 30 days.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 10 minutes"
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+</IfModule>

@@ -1,0 +1,3 @@
+# Crawlers may read the page (so link previews work), but it asks not to be indexed (noindex).
+User-agent: *
+Allow: /

@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    # Check this matches the domain's document root in cPanel > Domains before the first deploy.
+    - export DEPLOYPATH=$HOME/blaisebrogan.com/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.html assets favicon.png apple-touch-icon.png .htaccess robots.txt $DEPLOYPATH
