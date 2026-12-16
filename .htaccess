@@ -19,8 +19,9 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !^/$
 RewriteRule ^ / [R=302,L]
 
-# No PHP on this site at all: refuse every PHP file (blocks the usual malware upload).
-<FilesMatch "\.(php\d?|phtml|phar)$">
+# Only send.php (the review form) may run as PHP. Any other PHP-type file in this
+# folder (for example one uploaded by an attacker) is refused instead of executed.
+<FilesMatch "^(?!send\.php$).*\.(php|phtml|phar|pht|php[0-9]+)$">
   Require all denied
 </FilesMatch>
 <FilesMatch "^\.">

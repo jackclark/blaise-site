@@ -9,8 +9,10 @@ face = hero.crop((727, 427, 1153, 853))
 face.resize((240, 240), Image.LANCZOS).save(f"{A}/blaise-avatar.jpg", quality=84, optimize=True, progressive=True)
 face.resize((180, 180), Image.LANCZOS).save(f"{out}/apple-touch-icon.png", optimize=True)
 face.resize((48, 48), Image.LANCZOS).save(f"{out}/favicon.png", optimize=True)
-w, h = hero.size; ch = round(w * 630 / 1200); top = 90
-hero.crop((0, top, w, top + ch)).resize((1200, 630), Image.LANCZOS).save(f"{A}/share.jpg", quality=82, optimize=True, progressive=True)
+# Share picture: Blaise's wing over the airport (a band holding the runway, wing and plane).
+air = Image.open(os.path.join(src, "blaise-infinite2.jpg")).convert("RGB")  # 1500x1366
+w, h = air.size; ch = round(w * 630 / 1200); top = 420
+air.crop((0, top, w, top + ch)).resize((1200, 630), Image.LANCZOS).save(f"{A}/share.jpg", quality=82, optimize=True, progressive=True)
 for name in ("blaise-infinite2.jpg", "blaise-work.jpg"):
     im = Image.open(os.path.join(src, name)).convert("RGB")
     if im.width > 1100:
@@ -50,7 +52,7 @@ head = f'''<!doctype html>
 <meta property="og:image" content="{url}assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI-generated picture of Blaise paragliding in a tuxedo over a city at sunset">
+<meta property="og:image:alt" content="Blaise's Rise wing seen from above over an alpine airport, with a small aeroplane beneath him">
 <meta name="twitter:card" content="summary_large_image">
 <style>img{{max-width:100%}}[hidden]:not([hidden=until-found i]){{display:none!important}}html{{scroll-padding-top:env(safe-area-inset-top,0px)}}</style>
 {style}

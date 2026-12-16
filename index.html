@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://blaisebrogan.com/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI-generated picture of Blaise paragliding in a tuxedo over a city at sunset">
+<meta property="og:image:alt" content="Blaise's Rise wing seen from above over an alpine airport, with a small aeroplane beneath him">
 <meta name="twitter:card" content="summary_large_image">
 <style>img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style>
 <style>
@@ -132,6 +132,32 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
 .links a:hover{background:rgba(255,255,255,.25)}
 .links a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stack{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+/* Review form: lives in the reviews poster, and moves to the link page when the page self-destructs. */
+.p12{background:linear-gradient(145deg,#7b1fa2,#e5236e 55%,#ffcf3a)}
+.rf-wrap{display:grid;justify-items:center;gap:18px;width:100%;text-align:center}
+.rf{display:grid;gap:14px;width:100%;max-width:380px;text-align:left}
+.rf fieldset{border:0;margin:0;padding:0;display:grid;justify-items:center;gap:4px}
+.rf legend,.rf label>span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.rf legend{text-align:center;width:100%;margin-bottom:2px}
+.rf .stars{display:flex;flex-direction:row-reverse;justify-content:center;gap:2px}
+.rf .stars input{position:absolute;opacity:0;width:1px;height:1px}
+.rf .stars label{font-size:2.6rem;line-height:1;cursor:pointer;color:rgba(255,255,255,.4);padding:2px 3px;transition:color .15s,transform .15s}
+.rf .stars label:hover,.rf .stars label:hover~label,.rf .stars input:checked~label{color:#ffd84a;text-shadow:0 0 18px rgba(255,216,74,.7)}
+.rf .stars input:focus-visible+label{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+.rf .stars label:active{transform:scale(1.25)}
+.rf .rt{min-height:1.2em;font-family:var(--mono);font-size:12px;color:#fff;text-align:center}
+.rf label{display:grid;gap:6px}
+.rf textarea,.rf input[type=text]{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:12px 14px}
+.rf textarea{min-height:96px;resize:vertical}
+.rf textarea::placeholder,.rf input::placeholder{color:rgba(255,255,255,.55)}
+.rf textarea:focus,.rf input[type=text]:focus{outline:3px solid #fff;outline-offset:1px}
+.rf button{font:inherit;font-weight:700;font-size:1.05rem;color:#14060a;background:#fff;border:0;border-radius:999px;padding:14px 18px;cursor:pointer;box-shadow:0 0 30px rgba(255,255,255,.35)}
+.rf button:disabled{opacity:.6;cursor:wait}
+.rf button:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+.rf .form-status{margin:0;min-height:1.4em;text-align:center;font-family:var(--mono);font-size:13px;line-height:1.5;color:#fff}
+.rf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tree .rf-wrap{width:100%;max-width:420px;display:grid;justify-items:center;gap:14px;margin-top:18px;padding:26px 20px;border-radius:22px;background:linear-gradient(145deg,rgba(123,31,162,.55),rgba(229,35,110,.45))}
+.tree .rf-wrap h2{font-size:clamp(1.8rem,8vw,2.4rem)}
 </style>
 </head>
 <body>
@@ -224,10 +250,35 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
   </div>
 </div>
 
+<div class="poster p12 nogen">
+  <div class="rf-wrap" id="rf-wrap">
+  <span class="k">Your answer &amp; rating</span>
+  <h2>Who is Blaise?</h2>
+  <p class="s">Every review is verified by AI. Probably.</p>
+  <form class="rf" id="rf" novalidate>
+    <input class="hp" type="text" name="fax_ref" tabindex="-1" autocomplete="off" aria-hidden="true" data-lpignore="true" data-form-type="other">
+    <fieldset>
+      <legend>Your rating</legend>
+      <div class="stars">
+        <input type="radio" name="rating" value="5" id="rf5"><label for="rf5" title="5 stars">★<span hidden> 5 stars</span></label>
+        <input type="radio" name="rating" value="4" id="rf4"><label for="rf4" title="4 stars">★<span hidden> 4 stars</span></label>
+        <input type="radio" name="rating" value="3" id="rf3"><label for="rf3" title="3 stars">★<span hidden> 3 stars</span></label>
+        <input type="radio" name="rating" value="2" id="rf2"><label for="rf2" title="2 stars">★<span hidden> 2 stars</span></label>
+        <input type="radio" name="rating" value="1" id="rf1"><label for="rf1" title="1 star">★<span hidden> 1 star</span></label>
+      </div>
+      <span class="rt" id="rf-rt" aria-live="polite"></span>
+    </fieldset>
+    <label><span>Your review</span><textarea name="quote" maxlength="200" required placeholder="“Not just a pilot…”"></textarea></label>
+    <label><span>Your name</span><input type="text" name="name" maxlength="60" autocomplete="name" placeholder="Or leave it blank. Mysterious."></label>
+    <button type="submit">Submit for verification</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+  </div>
+</div>
+
 <div class="poster p11">
   <span class="k">Follow the journey</span>
   <h2>Join the<br>movement.</h2>
-  <p class="s">DM your review to me</p>
   <nav class="links" aria-label="Blaise on the web">
     <a href="https://www.instagram.com/blaise_in_sky/" target="_blank" rel="noopener">Instagram &middot; @blaise_in_sky</a>
     <a href="https://www.riseparagliding.com/" target="_blank" rel="noopener">Rise Paragliding</a>
@@ -271,6 +322,7 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
   function showTree(){
     gone=true;
     stack.hidden=true;fuse.hidden=true;bar.hidden=true;tree.hidden=false;
+    var rw=document.getElementById("rf-wrap"),tf=tree.querySelector(".fn");if(rw&&tf)tree.insertBefore(rw,tf);
     document.body.classList.add("dead");
     window.scrollTo(0,0);
   }
@@ -344,7 +396,31 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
   var obs=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){obs.unobserve(e.target);run(e.target)}});
   },{threshold:0,rootMargin:"0px 0px 20% 0px"});
-  document.querySelectorAll(".poster").forEach(function(p,i){if(i%2===1)obs.observe(p)});
+  document.querySelectorAll(".poster:not(.nogen)").forEach(function(p,i){if(i%2===1)obs.observe(p)});
+})();
+</script>
+
+<script>
+(function(){
+  // Review form: posts to /send.php on blaisebrogan.com. Anywhere else (the Claude preview) it only says so.
+  var f=document.getElementById("rf");if(!f)return;
+  var T0=Date.now(),st=f.querySelector(".form-status"),rt=document.getElementById("rf-rt"),btn=f.querySelector("button");
+  var words={1:"Harsh.",2:"A kind of rotation.",3:"Solid. Like the landing.",4:"Nearly a legend.",5:"Verified Legend."};
+  f.addEventListener("change",function(e){if(e.target.name==="rating")rt.textContent=words[e.target.value]||""});
+  function say(t,bad){st.textContent=t;st.style.color=bad?"#ffd0d4":"#fff"}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var r=f.querySelector("input[name=rating]:checked"),q=f.quote.value.trim();
+    if(!r){say("Pick some stars first. Even one.",true);return}
+    if(!q){say("The review is the important bit.",true);f.quote.focus();return}
+    if(!/(^|\.)blaisebrogan\.com$/.test(location.hostname)){say("This is a preview: reviews are only sent from blaisebrogan.com.");return}
+    var fd=new FormData(f);fd.append("form","review");fd.append("t",String(Date.now()-T0));
+    btn.disabled=true;say("Verifying with AI…");
+    fetch("/send.php",{method:"POST",body:fd}).then(function(x){return x.json()}).then(function(j){
+      if(j&&j.ok){say("✦ Review received. Verification may take some time.");f.reset();rt.textContent=""}
+      else say("That didn't send. Please try again in a moment.",true);
+    }).catch(function(){say("That didn't send. Please try again in a moment.",true)}).then(function(){btn.disabled=false});
+  });
 })();
 </script>
 </body>
