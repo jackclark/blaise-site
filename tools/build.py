@@ -9,6 +9,8 @@ face = hero.crop((727, 427, 1153, 853))
 face.resize((240, 240), Image.LANCZOS).save(f"{A}/blaise-avatar.jpg", quality=84, optimize=True, progressive=True)
 face.resize((180, 180), Image.LANCZOS).save(f"{out}/apple-touch-icon.png", optimize=True)
 face.resize((48, 48), Image.LANCZOS).save(f"{out}/favicon.png", optimize=True)
+for n in (192, 512):  # web app manifest icons, as on theodeblic.fr
+    face.resize((n, n), Image.LANCZOS).save(f"{out}/icon-{n}.png", optimize=True)
 # Share picture: Blaise's wing over the airport (a band holding the runway, wing and plane).
 air = Image.open(os.path.join(src, "blaise-infinite2.jpg")).convert("RGB")  # 1500x1366
 w, h = air.size; ch = round(w * 630 / 1200); top = 420
@@ -32,14 +34,14 @@ assert body.endswith('</body></html>'); body = body[:-len('</body></html>')].rst
 style = style.replace('.tree .av img{display:block;width:100%;height:100%;object-fit:cover;object-position:47% 44%;transform:scale(3)}',
                       '.tree .av img{display:block;width:100%;height:100%;object-fit:cover}')
 assert 'transform:scale(3)' not in style
-desc = "Who is Blaise? Not just a pilot. A movement."
+desc = "Blaise Brogan, paraglider and paramotor pilot. Who is Blaise? Not just a pilot. A movement."
 url = "https://blaisebrogan.com/"
 head = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Blaise Brogan</title>
+<title>Blaise Brogan — paraglider and paramotor pilot</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#07050f">
@@ -54,6 +56,8 @@ head = f'''<!doctype html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Blaise's Rise wing seen from above over an alpine airport, with a small aeroplane beneath him">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"WebSite","@id":"https://blaisebrogan.com/#website","url":"https://blaisebrogan.com/","name":"Blaise Brogan","inLanguage":"en","about":{{"@id":"https://blaisebrogan.com/#blaise"}}}},{{"@type":"ProfilePage","@id":"https://blaisebrogan.com/#page","url":"https://blaisebrogan.com/","name":"Blaise Brogan — paraglider and paramotor pilot","inLanguage":"en","isPartOf":{{"@id":"https://blaisebrogan.com/#website"}},"mainEntity":{{"@id":"https://blaisebrogan.com/#blaise"}}}},{{"@type":"Person","@id":"https://blaisebrogan.com/#blaise","name":"Blaise Brogan","url":"https://blaisebrogan.com/","image":"https://blaisebrogan.com/assets/share.jpg","description":"Paraglider and paramotor pilot.","knowsAbout":["Paragliding","Paramotoring"],"affiliation":[{{"@type":"Organization","name":"Rise Paragliding","url":"https://www.riseparagliding.com/"}},{{"@type":"Organization","name":"Flying Stuff Ltd","url":"https://www.paramotorstuff.com"}}],"sameAs":["https://www.instagram.com/blaise_in_sky/","https://paramotor.flybgd.com/en/paramotor/blaise-brogan--pilot-142-2060-0.html"]}}]}}</script>
 <style>img{{max-width:100%}}[hidden]:not([hidden=until-found i]){{display:none!important}}html{{scroll-padding-top:env(safe-area-inset-top,0px)}}</style>
 {style}
 </head>

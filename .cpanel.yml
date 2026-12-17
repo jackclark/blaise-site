@@ -4,4 +4,4 @@ deployment:
     # Check this matches the domain's document root in cPanel > Domains before the first deploy.
     - export DEPLOYPATH=$HOME/blaisebrogan.com/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R index.html send.php assets favicon.png apple-touch-icon.png .htaccess robots.txt sitemap.xml $DEPLOYPATH
+    - /bin/cp -R index.html send.php assets favicon.png apple-touch-icon.png .htaccess robots.txt sitemap.xml llms.txt site.webmanifest icon-192.png icon-512.png $DEPLOYPATH

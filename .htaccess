@@ -2,6 +2,9 @@
 # Every rule lives here in the repo: the deploy overwrites this file.
 
 Options -Indexes
+# Text files and the web app manifest are UTF-8
+AddCharset UTF-8 .txt .xml .webmanifest
+AddType application/manifest+json .webmanifest
 DirectoryIndex index.html
 
 RewriteEngine On
