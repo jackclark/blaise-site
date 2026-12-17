@@ -41,7 +41,7 @@ head = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blaise Brogan</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{url}">
 <meta name="theme-color" content="#07050f">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

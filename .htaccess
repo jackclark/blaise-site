@@ -28,9 +28,7 @@ RewriteRule ^ / [R=302,L]
   Require all denied
 </FilesMatch>
 
-# Keep the joke page out of search engines. Link previews still work.
 <IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
