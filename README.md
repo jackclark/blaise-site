@@ -1,8 +1,12 @@
 # blaisebrogan.com
 
-Built from the Claude artifact "Blaise Brogan" (the master copy). Don't edit files here by hand: change the artifact, rebuild, commit, then in cPanel > Git Version Control press Update from Remote and Deploy HEAD Commit.
+This repo is the master copy. To publish: commit, then in cPanel > Git Version Control press Update from Remote and Deploy HEAD Commit.
 
-The page self-destructs at 2027-01-01 00:00 UTC and then shows the link page. Test links: `/#boom` (self-destruct now), `/#linktree` (link page).
+- `index.html` is the joke page. It self-destructs at 2027-01-01 00:00 UTC, shows a sticker countdown for an hour, then sends everyone to `/gallery/` from 01:00 UTC.
+- `gallery/` and `reviews/` are built by `python3 tools/build_pages.py`. Before 01:00 UTC they send visitors back to the home page.
+- To fill a gap in the gallery, save the picture as `gallery/photos/<slug>.jpg` (slugs are in `tools/build_pages.py`) and run the build again.
+
+Test links: `/#boom` (self-destruct now), `/#launch` (countdown hour), `/#final` (last 15 seconds), `/gallery/#preview`, `/reviews/#preview`.
 
 ## Review form
 

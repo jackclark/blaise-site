@@ -17,8 +17,9 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://blaisebrogan.com%{REQUEST_URI} [R=301,L]
 
-# Any address that isn't a real file goes to the home page, not a 404.
+# Any address that isn't a real file or folder goes to the home page, not a 404.
 RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_URI} !^/$
 RewriteRule ^ / [R=302,L]
 
