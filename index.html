@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>if(Date.now()>=Date.parse("2027-01-01T01:00:00Z")&&!/^#(boom|launch|final)$/.test(location.hash))location.replace("gallery/")</script>
 <title>Blaise Brogan — paraglider and paramotor pilot</title>
 <meta name="description" content="Blaise Brogan, paraglider and paramotor pilot. Who is Blaise? Not just a pilot. A movement.">
 <link rel="canonical" href="https://blaisebrogan.com/">
@@ -119,22 +120,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .boom.out{opacity:0;pointer-events:none}
 @keyframes flash{0%{background:#fff}100%{background:#2a0508}}
 @media (prefers-reduced-motion:no-preference){.boom.blast{animation:flash .6s ease-out}}
-body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed,var(--bg)}
-.tree{max-width:520px;margin:0 auto;display:grid;justify-items:center;gap:16px;text-align:center;padding-block:48px calc(48px + env(safe-area-inset-bottom,0px))}
-.tree .av{width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 40px rgba(226,63,174,.6)}
-.tree .av img{display:block;width:100%;height:100%;object-fit:cover}
-.tree h1{font-family:var(--display);font-size:clamp(2rem,9vw,2.8rem);margin:0}
-.tree .bio{margin:0;color:var(--soft)}
-.tree .links{max-width:420px}
-.tree .links a{padding:16px 18px;text-align:center;background:rgba(255,255,255,.08)}
-.tree .fn{margin-top:10px}
 .p11{background:linear-gradient(145deg,#12b6e8,#6a1bd8 55%,#e23fae)}
 .links{display:grid;gap:10px;width:100%;max-width:340px}
 .links a{display:block;padding:12px 16px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 .links a:hover{background:rgba(255,255,255,.25)}
 .links a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stack{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
-/* Review form: lives in the reviews poster, and moves to the link page when the page self-destructs. */
+/* Review form: lives in the reviews poster here, and on /reviews/ once the new site is out. */
 .p12{background:linear-gradient(145deg,#7b1fa2,#e5236e 55%,#ffcf3a)}
 .rf-wrap{display:grid;justify-items:center;gap:18px;width:100%;text-align:center}
 .rf{display:grid;gap:14px;width:100%;max-width:380px;text-align:left}
@@ -158,8 +150,56 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
 .rf button:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
 .rf .form-status{margin:0;min-height:1.4em;text-align:center;font-family:var(--mono);font-size:13px;line-height:1.5;color:#fff}
 .rf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.tree .rf-wrap{width:100%;max-width:420px;display:grid;justify-items:center;gap:14px;margin-top:18px;padding:26px 20px;border-radius:22px;background:linear-gradient(145deg,rgba(123,31,162,.55),rgba(229,35,110,.45))}
-.tree .rf-wrap h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+/* Launch hour: midnight to 1am on 1 January 2027 */
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+body.launching{background:radial-gradient(60% 60% at 80% 0%,rgba(64,140,255,.2),transparent 70%),#0A1022;padding:0;min-height:100vh}
+body.launching::before{background:#0A1022}
+#launch{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,32px);padding:max(16px,env(safe-area-inset-top,0px)) 16px max(20px,env(safe-area-inset-bottom,0px));font-family:"Space Grotesk",system-ui,sans-serif;color:#EAF0FF;overflow:hidden}
+.lx{position:relative;width:min(100%,760px,82vh);aspect-ratio:4/3;container-type:inline-size;flex:none}
+.lx>*{position:absolute;opacity:0;visibility:hidden}
+.lx img{display:block;max-width:none;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.5))}
+.ch{height:56%;transform-origin:50% 100%}
+.ch img{height:100%;width:auto}
+.ch b{position:absolute;right:-7cqw;top:-1cqw;min-width:5.6cqw;padding:.5cqw 1.6cqw;border:.4cqw solid #fff;border-radius:99px;background:#050608;color:#fff;font-size:3.4cqw;line-height:1.2;text-align:center}
+.ch svg{position:absolute;left:-24%;top:-6%;width:148%;height:112%;overflow:visible;fill:none;stroke:#ffa62b;stroke-width:3;filter:drop-shadow(0 0 1cqw #ff8a00);opacity:.65}
+.blk{display:grid;place-items:center;border:.4cqw solid #5AA2FF;border-radius:1cqw;background:#111A33;color:#5AA2FF;font-size:4cqw;font-weight:700;line-height:1}
+.k2{left:13%;width:21%;top:79%;height:12%}.k1{left:36%;width:23%;top:71%;height:20%}.k3{left:61%;width:21%;top:83%;height:8%}
+.cj{left:14%;top:25%}.cc{left:64.5%;top:29%}.ct{left:41.5%;top:15%;height:57%}
+.ball{left:37%;top:42%;width:21%}.flash{left:32%;top:34%;width:31%}
+.ring{left:21%;top:11%;width:58%;aspect-ratio:1;border:1.3cqw solid #fff;border-radius:50%;box-shadow:inset 0 0 0 2cqw #0A1022,inset 0 0 0 2.4cqw #aab6d6,inset 0 0 0 6cqw #0A1022,inset 0 0 0 6.3cqw #46527a}
+.cb{left:22%;top:22%;width:58%}
+.go{left:50%;top:3%;transform:translateX(-50%);padding:1cqw 3cqw;border:.4cqw solid #fff;border-radius:99px;background:#050608;color:#fff;font-weight:700;font-size:4.6cqw;white-space:nowrap}
+.spd{inset:12% 60% 24% 4%}.spd i{position:absolute;height:.5cqw;width:26%;background:#ffbe4a;border-radius:9px}
+.spd i:nth-child(1){top:0;left:5%}.spd i:nth-child(2){top:24%;left:45%}.spd i:nth-child(3){top:48%;left:20%}.spd i:nth-child(4){top:72%;left:50%}.spd i:nth-child(5){top:96%;left:12%}
+.beam{left:58%;right:-60%;top:36%;height:14%;background:linear-gradient(#ff8a00,#ffe9a8 40%,#fff6d8 50%,#ffe9a8 60%,#ff8a00);clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);transform-origin:0 50%}
+/* scenes: 0 César, 1 blast, 2 Jack Clark, 3 ball, 4 flash, 5 Théo, 6 Blaise, 7 everyone */
+[data-s="0"] :is(.cc,.spd),[data-s="1"] :is(.cc,.spd,.beam),[data-s="2"] :is(.blk,.cc,.cj),[data-s="3"] :is(.blk,.cc,.cj,.ball),[data-s="4"] :is(.blk,.cc,.cj,.ball,.flash),[data-s="5"] :is(.blk,.cc,.cj,.ct),[data-s="6"] :is(.ring,.cb),[data-s="7"] :is(.cc,.cj,.ct,.cb,.go){opacity:1;visibility:visible}
+:is([data-s="0"],[data-s="1"]) .cc{left:43%;top:16%;height:68%}
+[data-s="7"] .ch b{display:none}
+[data-s="7"] .cc{left:8%;top:17%;height:58%;rotate:-7deg}
+[data-s="7"] .cj{left:23%;top:15%;height:56%;rotate:-2deg}
+[data-s="7"] .ct{left:76%;top:16%;height:60%;rotate:7deg}
+[data-s="7"] .cb{left:28%;top:46%;width:52%}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-9%)}}
+@keyframes charge{0%,100%{translate:0 0}25%{translate:-.4cqw .3cqw}75%{translate:.4cqw -.3cqw}}
+@keyframes fire{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wob{0%,100%{rotate:0deg}30%{rotate:-9deg}70%{rotate:9deg}}
+@media (prefers-reduced-motion:no-preference){
+  [data-s="0"] .cc,[data-s="1"] .cc{animation:charge .12s linear infinite}
+  [data-s="1"] .beam{animation:fire .18s ease-out both}
+  [data-s="2"] .cj,[data-s="5"] .ct,[data-s="4"] .flash,[data-s="6"] .cb,[data-s="6"] .ring{animation:pop .38s ease-out both}
+  [data-s="3"] .ball{animation:wob .45s ease-in-out infinite}
+  [data-s="7"] :is(.cc,.cj,.ct,.cb){animation:jump .5s ease-in-out infinite}
+  [data-s="7"] .cj{animation-delay:-.12s}[data-s="7"] .ct{animation-delay:-.25s}[data-s="7"] .cb{animation-delay:-.37s}
+}
+.tick{text-align:center}.tick p{margin:0;font-size:clamp(1.1rem,3.6vw,1.6rem);font-weight:700}
+.tick strong{display:block;color:#5AA2FF;font-size:clamp(4.4rem,19vw,9rem);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tick .stay{font-family:var(--body);font-weight:400;font-size:1rem;color:#A9B8DD}
+@media(max-width:600px){.lx{width:min(100vw,82vh)}}
+.final .tick strong{color:#fff;font-size:clamp(7rem,34vw,13rem)}
+.final .lx{width:min(100%,620px,58vh)}
+@media(max-height:500px){.lx,.final .lx{width:64vh}#launch{gap:4px}.tick strong,.final .tick strong{font-size:24vh}.tick p{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -316,23 +356,27 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
 
 </main>
 
-<main class="tree" id="tree" hidden>
-  <div class="av"><img src="assets/blaise-avatar.jpg" width="112" height="112" alt="AI-generated image of Blaise paragliding in a tuxedo"></div>
-  <h1>Blaise Brogan ✓</h1>
-  <p class="bio">Verified Legend. Face Talent. Sales Manager.<br>Coach. Lawn Monitor.</p>
-  <nav class="links" aria-label="Blaise on the web">
-    <a href="https://www.instagram.com/blaise_in_sky/" target="_blank" rel="noopener">Instagram &middot; @blaise_in_sky</a>
-    <a href="https://www.riseparagliding.com/" target="_blank" rel="noopener">Rise Paragliding</a>
-    <a href="https://www.paramotorstuff.com" target="_blank" rel="noopener">Flying Stuff Ltd</a>
-    <a href="https://paramotor.flybgd.com/en/paramotor/blaise-brogan--pilot-142-2060-0.html" target="_blank" rel="noopener">BGD pilot profile</a>
-  </nav>
-  <p class="fn">✦ Verified by AI. Formerly self-destructing.</p>
+<main id="launch" hidden>
+  <div class="lx" id="lx" data-s="7" role="img" aria-label="Stickers of César, Jack Clark and Théo count down three, two, one. Blaise takes off, and all four jump.">
+    <div class="spd"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="beam"></div>
+    <div class="ring"></div>
+    <div class="blk k2">2</div><div class="blk k1">1</div><div class="blk k3">3</div>
+    <div class="ch cj"><b>2</b><img data-src="assets/launch/jack.webp" alt=""></div>
+    <div class="ch cc"><svg viewBox="0 0 200 400" preserveAspectRatio="none"><polygon points="186,200 192,217 184,231 189,250 180,261 183,281 174,289 175,310 166,315 165,336 155,337 153,357 143,355 139,374 129,368 124,385 115,376 108,391 100,379 92,391 85,376 76,385 71,368 61,374 57,355 47,357 45,337 35,336 34,315 25,310 26,289 17,281 20,261 11,250 16,231 8,217 14,200 8,183 16,169 11,150 20,139 17,119 26,111 25,90 34,85 35,64 45,63 47,43 57,45 61,26 71,32 76,15 85,24 92,9 100,21 108,9 115,24 124,15 129,32 139,26 143,45 153,43 155,63 165,64 166,85 175,90 174,111 183,119 180,139 189,150 184,169 192,183 186,200"/></svg><b>3</b><img data-src="assets/launch/cesar.webp" alt=""></div>
+    <svg class="ball" viewBox="0 0 200 200"><path d="M4 100a96 96 0 0 1 192 0z" fill="#6f35b5"/><path d="M4 100a96 96 0 0 0 192 0z" fill="#f4f4f8"/><ellipse cx="50" cy="48" rx="20" ry="15" fill="#f072ae"/><ellipse cx="150" cy="48" rx="20" ry="15" fill="#f072ae"/><path d="M78 74V38l22 24 22-24v36" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M4 100h192" stroke="#14141c" stroke-width="12"/><circle cx="100" cy="100" r="21" fill="#f4f4f8" stroke="#14141c" stroke-width="9"/></svg>
+    <svg class="flash" viewBox="0 0 200 200"><g stroke="#ffe169" stroke-width="7" stroke-linecap="round"><path d="M100 100L198 100"/><path d="M100 100L185 149"/><path d="M100 100L149 185"/><path d="M100 100L100 198"/><path d="M100 100L51 185"/><path d="M100 100L15 149"/><path d="M100 100L2 100"/><path d="M100 100L15 51"/><path d="M100 100L51 15"/><path d="M100 100L100 2"/><path d="M100 100L149 15"/><path d="M100 100L185 51"/></g><circle cx="100" cy="100" r="44" fill="#fffbe0"/></svg>
+    <div class="ch ct"><b>1</b><img data-src="assets/launch/theo.webp" alt=""></div>
+    <img class="cb" data-src="assets/launch/blaise.webp" alt="">
+    <div class="go">Launching!</div>
+  </div>
+  <div class="tick"><p id="lx-t">New site launching in</p><strong id="lx-n" role="timer">1:00:00</strong><p class="stay" id="lx-s">Don’t go anywhere, Blaise.</p></div>
 </main>
 
 <script>
 (function(){
   var END=Date.parse("2027-01-01T00:00:00Z"),START=Date.parse("2026-12-17T00:00:00Z");
-  var stack=document.querySelector(".stack"),tree=document.getElementById("tree"),
+  var stack=document.querySelector(".stack"),launch=document.getElementById("launch"),
       fuse=document.getElementById("fuse"),bar=document.querySelector(".top"),
       fl=document.getElementById("fl"),fc=document.getElementById("fz-char"),fm=document.getElementById("fz-mask"),fs=document.getElementById("fz-spark");
   var FL=fc.getTotalLength();
@@ -346,16 +390,42 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
   }
   function p2(n){return (n<10?"0":"")+n}
   function parts(ms){var s=Math.max(0,Math.floor(ms/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
-  function showTree(){
-    gone=true;
-    stack.hidden=true;fuse.hidden=true;bar.hidden=true;tree.hidden=false;
-    var rw=document.getElementById("rf-wrap"),tf=tree.querySelector(".fn");if(rw&&tf)tree.insertBefore(rw,tf);
-    document.body.classList.add("dead");
+  // Launch hour: the sticker countdown runs until LAUNCH, then the gallery opens.
+  var LAUNCH=Date.parse("2027-01-01T01:00:00Z"),target=0;
+  function warm(){document.querySelectorAll("#launch img[data-src]").forEach(function(i){i.src=i.getAttribute("data-src");i.removeAttribute("data-src")})}
+  function openGallery(){location.replace(Date.now()>=LAUNCH?"gallery/":"gallery/#preview")}
+  function showLaunch(t){
+    if(gone)return;
+    gone=true;target=t;warm();
+    stack.hidden=true;fuse.hidden=true;bar.hidden=true;launch.hidden=false;
+    document.body.classList.add("launching");
+    document.title="New site launching — Blaise Brogan";
     window.scrollTo(0,0);
+    var lx=document.getElementById("lx"),n=document.getElementById("lx-n"),lt=document.getElementById("lx-t"),ls=document.getElementById("lx-s");
+    var hold=[900,650,900,900,650,1300,1500,3000],sc=0,done=false;
+    if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))(function play(){
+      if(done)return;
+      lx.setAttribute("data-s",sc);var w=hold[sc];sc=(sc+1)%hold.length;setTimeout(play,w);
+    })();
+    var iv;
+    function count(){
+      var left=Math.ceil((target-Date.now())/1000);
+      if(left<=0){
+        clearInterval(iv);done=true;lx.setAttribute("data-s",7);
+        document.body.classList.remove("final");
+        lt.textContent="And we have";n.textContent="Lift-off";ls.textContent="Here’s your site, Blaise.";
+        setTimeout(openGallery,2200);return;
+      }
+      if(left<=10){document.body.classList.add("final");lt.textContent="Launching in";n.textContent=left;return}
+      var h=Math.floor(left/3600);
+      n.textContent=h+":"+p2(Math.floor(left%3600/60))+":"+p2(left%60);
+    }
+    iv=setInterval(count,250);count();
   }
   function boom(){
     if(booming||gone)return;
-    booming=true;
+    booming=true;warm();
+    var test=Date.now()<END;
     var o=document.createElement("div");o.className="boom";
     o.innerHTML='<p>This message will self-destruct in</p><strong>5</strong><p class="sm">Good luck, Blaise.</p>';
     document.body.appendChild(o);
@@ -366,23 +436,26 @@ body.dead{background:radial-gradient(circle at 50% 0%,#3a1c7a,#07050f 60%) fixed
       clearInterval(iv);
       o.innerHTML='<p class="x">💥</p><p>This page has self-destructed.</p>';
       o.classList.add("blast");
-      setTimeout(function(){showTree();o.classList.add("out");setTimeout(function(){o.remove()},900)},1800);
+      setTimeout(function(){showLaunch(test?Date.now()+36e5:LAUNCH);o.classList.add("out");setTimeout(function(){o.remove()},900)},1800);
     },1000);
   }
   function tick(){
     if(gone||booming)return;
     var left=END-Date.now(),t=parts(left);
     if(left<=0){boom();return}
+    if(left<6e5)warm();
     var f=Math.max(0,Math.min(1,left/(END-START)));
     fl.style.width=(f*100)+"%";
     fuseAt(f);
   }
   function route(){
-    if(location.hash==="#linktree")showTree();
-    else if(location.hash==="#boom")boom();
+    // Test links: #boom (self-destruct now), #launch (countdown hour), #final (its last seconds)
+    if(location.hash==="#boom")boom();
+    else if(location.hash==="#launch")showLaunch(Date.now()+36e5);
+    else if(location.hash==="#final")showLaunch(Date.now()+15e3);
   }
-  if(END-Date.now()<=0){showTree()}else{tick();setInterval(tick,1000)}
   route();
+  if(!gone&&!booming){if(END-Date.now()<=0){showLaunch(LAUNCH)}else{tick();setInterval(tick,1000)}}
   window.addEventListener("hashchange",route);
 })();
 </script>
